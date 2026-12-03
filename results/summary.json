@@ -1,0 +1,89 @@
+{
+  "seed": 42,
+  "n_total": 400,
+  "n_noshow": 91,
+  "n_train": 280,
+  "n_test": 120,
+  "train_noshow_rate": 0.22857142857142856,
+  "test_noshow_rate": 0.225,
+  "features": [
+    "prior_no_shows",
+    "sms_reminder",
+    "lead_time_days",
+    "new_patient",
+    "distance_miles",
+    "age"
+  ],
+  "dropped": [
+    "appointment_hour"
+  ],
+  "depth": 3,
+  "root": "prior_no_shows",
+  "level2": [
+    "sms_reminder",
+    "sms_reminder"
+  ],
+  "used": [
+    "prior_no_shows",
+    "sms_reminder",
+    "age"
+  ],
+  "test": {
+    "baseline": {
+      "TN": 93,
+      "FP": 0,
+      "FN": 27,
+      "TP": 0,
+      "accuracy": 0.775,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "v1": {
+      "TN": 86,
+      "FP": 7,
+      "FN": 7,
+      "TP": 20,
+      "accuracy": 0.8833333333333333,
+      "precision": 0.7407407407407407,
+      "recall": 0.7407407407407407
+    }
+  },
+  "v1_train_accuracy": 0.8392857142857143,
+  "decisions": {
+    "D": {
+      "decision": "overbook",
+      "leaf_id": 4,
+      "path": [
+        "prior_no_shows <= 2.5",
+        "sms_reminder <= 0.5",
+        "prior_no_shows > 0.5"
+      ],
+      "n_train": 52,
+      "no_show_rate": 0.5576923076923077
+    },
+    "E": {
+      "decision": "hold",
+      "leaf_id": 7,
+      "path": [
+        "prior_no_shows <= 2.5",
+        "sms_reminder > 0.5",
+        "age > 18.5"
+      ],
+      "n_train": 141,
+      "no_show_rate": 0.03546099290780142
+    }
+  },
+  "value": {
+    "baseline": {
+      "total": -3240,
+      "per_appt": -27.0,
+      "per_year": -270000.0
+    },
+    "v1": {
+      "total": -1260,
+      "per_appt": -10.5,
+      "per_year": -105000.0
+    }
+  },
+  "yearly_appts": 10000
+}
